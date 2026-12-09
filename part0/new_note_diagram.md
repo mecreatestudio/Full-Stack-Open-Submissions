@@ -7,14 +7,9 @@ sequenceDiagram
   server -->> browser : 302 + /exampleapp/notes
   deactivate server
 
-  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/data.json
+  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/notes
   activate server
-  server -->>browser : 200 + [{ "content": "example", "date": "2026-12-9" } ]
-  deactivate server
-
-  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/main.js
-  activate server
-  server-->>browser : 200 + The Javascript File
+  server-->>browser : 200 + The HTML Page
   deactivate server
 
   browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/main.css
@@ -22,8 +17,13 @@ sequenceDiagram
   server -->>browser : 200 + The CSS File
   deactivate server
 
-  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/notes
+  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/main.js
   activate server
-  server-->>browser : 200 + The HTML Page
+  server-->>browser : 200 + The Javascript File
   deactivate server
-  ```
+
+  browser->>server : GET https://studies.cs.helsinki.fi/exampleapp/data.json
+  activate server
+  server -->>browser : 200 + [{ "content": "example", "date": "2026-12-9" } ]
+  deactivate server
+```
