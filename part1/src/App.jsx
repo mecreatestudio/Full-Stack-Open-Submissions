@@ -6,7 +6,15 @@ const App = () => {
   const exercises2 = 7
   const part3 = 'State of a component'
   const exercises3 = 14
-
+  const Header = (props) => {
+  return <h1>{props.course}</h1> 
+  }
+const Content = (props) => {
+  return <p>{props.part} {props.exercice}</p> 
+  }
+const Total = (props) => {
+  return <p>Number of exercises {props.total}</p> 
+  }
   return (
     <div>
       <Header course={course} />
